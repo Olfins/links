@@ -24,7 +24,16 @@ body{min-height:100vh;min-height:100svh;color:var(--ivory);font:400 16px/1.45 "D
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;text-align:center;
   padding:max(56px,calc(env(safe-area-inset-top) + 40px)) max(18px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 
-.avatar{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 16px;border-radius:50%;
+/* même néon bordeaux que les boutons, qui tourne autour du rond VC */
+.avwrap{position:relative;isolation:isolate;width:96px;height:96px;margin:0 auto 18px;border-radius:50%}
+.avwrap::before,.avwrap::after{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 58%,var(--neon-deep) 70%,var(--neon) 82%,#ffe1e7 86%,var(--neon) 90%,transparent 100%);
+  animation:orbit 4.5s linear infinite;animation-delay:-.6s}
+.avwrap::before{z-index:2;padding:2.5px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.avwrap::after{z-index:0;inset:-4px;filter:blur(10px);opacity:.95}
+.avatar{position:relative;z-index:1;display:grid;place-items:center;width:96px;height:96px;margin:0;border-radius:50%;
   background:radial-gradient(circle at 36% 24%,rgba(255,160,180,.16),rgba(0,0,0,0) 48%),radial-gradient(circle at 50% 115%,rgba(0,0,0,.5),rgba(0,0,0,0) 62%),#3a0712 url(velvet.jpg) center/210px;color:var(--ivory);font-size:32px;font-weight:700;letter-spacing:-.02em;
   text-shadow:0 1px 0 rgba(0,0,0,.45),0 0 10px rgba(0,0,0,.3);
   box-shadow:inset 0 0 14px rgba(10,0,3,.55),0 0 0 1px rgba(255,200,212,.14),0 0 0 2px rgba(20,1,6,.85),0 10px 24px rgba(0,0,0,.55)}
@@ -70,14 +79,14 @@ footer{margin-top:8px;font-size:14px;color:var(--soft);user-select:all;text-shad
 .hd,.links li{animation:up .5s ease both}
 .links li:nth-child(1){animation-delay:.06s}.links li:nth-child(2){animation-delay:.12s}.links li:nth-child(3){animation-delay:.18s}.links li:nth-child(4){animation-delay:.24s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
-  .links li::before,.links li::after{background:var(--neon);opacity:.55}}
+  .links li::before,.links li::after,.avwrap::before,.avwrap::after{background:var(--neon);opacity:.55}}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <main>
   <div class="hd">
-    <div class="avatar" aria-hidden="true">VC</div>
+    <div class="avwrap"><div class="avatar" aria-hidden="true">VC</div></div>
     <h1>Viktor Chernenko</h1>
   </div>
 
