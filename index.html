@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b06">
+<title>Viktor Chernenko</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE simple, sobre, comme les bons Linktree : rien de plus que nécessaire
+   IDEA une page Linktree classique posée sur du cuir de crocodile, les boutons incrustés de peau de serpent
+   PICTURE la peau de croco plein écran, visible sous les boutons
+   COLOUR croco vert-noir ; pilules en python vert sauge assombri au centre, texte ivoire #f4eee2, accents laiton #c2a25a (rebord, rivets, cercles des logos) ; même palette jour et nuit
+   TYPE DM Sans seule, en minuscules normales
+   LAYOUT une colonne : photo ronde, nom, quatre pilules, lieu, e-mail */
+:root{color-scheme:dark;--ivory:#f4eee2;--ink:#15160f;--soft:rgba(244,238,226,.9);--edge:#c2a25a;--accent:#c2a25a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0a0b06}
+body{min-height:100vh;min-height:100svh;color:var(--ivory);font:400 16px/1.45 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.bg{position:fixed;inset:0;z-index:0;background:#0a0b06 url(croco.jpg) center/cover no-repeat}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,3,.55) 0,rgba(5,6,3,.15) 38%,rgba(5,6,3,.1) 70%,rgba(5,6,3,.45) 100%)}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;text-align:center;
+  padding:max(56px,calc(env(safe-area-inset-top) + 40px)) max(18px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+
+.avatar{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 16px;border-radius:50%;
+  background:var(--ivory);color:var(--ink);font-size:32px;font-weight:700;letter-spacing:-.02em;
+  box-shadow:0 0 0 4px var(--accent),0 0 0 5px rgba(110,86,34,.8),0 10px 24px rgba(0,0,0,.5)}
+h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.bio{margin:6px auto 0;max-width:32ch;font-size:15px;color:var(--soft);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+
+.links{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.links{gap:16px}
+/* pilules en peau de python : un voile sombre au centre garde les lettres lisibles, les bords laissent voir les écailles */
+.links a{--pos:30% 20%;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:60px;padding:10px 60px;border-radius:999px;
+  background:radial-gradient(62% 140% at 50% 50%,rgba(9,13,7,.72) 0,rgba(9,13,7,.45) 50%,rgba(9,13,7,0) 100%),#55604c url(snake.jpg) var(--pos)/max(100%,440px) auto no-repeat;
+  color:var(--ivory);text-decoration:none;font-size:16px;font-weight:700;letter-spacing:-.005em;
+  text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6);
+  border:1px solid rgba(244,238,226,.4);
+  box-shadow:0 5px 0 var(--edge),0 14px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease,box-shadow .15s ease}
+.links li:nth-child(2) a{--pos:70% 45%}.links li:nth-child(3) a{--pos:20% 65%}.links li:nth-child(4) a{--pos:75% 90%}
+.links a:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--edge),0 18px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.links a:active{transform:translateY(5px);box-shadow:0 0 0 var(--edge),0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition-duration:.06s}
+.links a:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+/* reflet qui traverse chaque bouton une fois à l'ouverture */
+.links a::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg);animation:sheen 1.1s ease-out both;pointer-events:none}
+@keyframes sheen{from{left:-40%}to{left:130%}}
+.links li:nth-child(1) a::after{animation-delay:.55s}.links li:nth-child(2) a::after{animation-delay:.7s}.links li:nth-child(3) a::after{animation-delay:.85s}.links li:nth-child(4) a::after{animation-delay:1s}
+.ico{position:absolute;left:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff}
+.ico svg{width:21px;height:21px}
+.ico{background:#2e4a2b;box-shadow:0 0 0 2px var(--accent),0 2px 6px rgba(0,0,0,.5)}
+/* petit rivet en laiton à droite, comme sur une pièce de maroquinerie, en écho au rond de gauche */
+.stud{position:absolute;right:22px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fbeab5 0,var(--accent) 50%,#6e5622 100%);
+  box-shadow:0 0 0 2px rgba(9,13,7,.55),0 0 0 3px rgba(244,238,226,.35),0 2px 4px rgba(0,0,0,.7)}
+
+.place{display:inline-flex;align-items:center;gap:6px;margin-top:30px;font-size:14px;color:var(--soft);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.place svg{width:15px;height:15px}
+footer{margin-top:8px;font-size:14px;color:var(--soft);user-select:all;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hd,.links li{animation:up .5s ease both}
+.links li:nth-child(1){animation-delay:.06s}.links li:nth-child(2){animation-delay:.12s}.links li:nth-child(3){animation-delay:.18s}.links li:nth-child(4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+  <div class="hd">
+    <div class="avatar" aria-hidden="true">VC</div>
+    <h1>Viktor Chernenko</h1>
+  </div>
+
+  <ul class="links">
+    <li><a href="https://olfins.github.io/Newday/" rel="noopener">
+      <span class="ico i-nd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17h16"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/><path d="M12 6.5v2.5M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8"/></svg></span>
+      New Day, mon app<span class="stud" aria-hidden="true"></span></a></li>
+    <li><a href="https://www.linkedin.com/in/viktor-chernenko-72a7b8450/" rel="noopener">
+      <span class="ico i-li" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.86v5.49h-4v-4.87c0-1.16-.02-2.66-1.69-2.66-1.69 0-1.95 1.25-1.95 2.57v4.96h-4z"/></svg></span>
+      Mon profil LinkedIn<span class="stud" aria-hidden="true"></span></a></li>
+    <li><a href="https://letterboxd.com/Viktorchernenko/" rel="noopener">
+      <span class="ico i-lb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.6" cy="12" r="3.3" opacity=".55"/><circle cx="12" cy="12" r="3.3" opacity=".8"/><circle cx="18.4" cy="12" r="3.3"/></svg></span>
+      Mes films sur Letterboxd<span class="stud" aria-hidden="true"></span></a></li>
+    <li><a href="mailto:viktor.chernenko@outlook.be">
+      <span class="ico i-ml" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></span>
+      M’envoyer un e-mail<span class="stud" aria-hidden="true"></span></a></li>
+  </ul>
+
+  <p class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s6.5-6.6 6.5-11.5a6.5 6.5 0 0 0-13 0C5.5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Bruxelles</p>
+  <footer>viktor.chernenko@outlook.be</footer>
+</main>
+</body>
+</html>
